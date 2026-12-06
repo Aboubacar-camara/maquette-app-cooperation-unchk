@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche d'un accord</title>
+<link rel="icon" href="assets/logo-unchk-carre.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F7FA}
+a{color:#086FB7}a:hover{color:#0A5A96}
+.nav a,.nav span{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;color:#c9d8e2;text-decoration:none;font-size:14px}
+.nav a:hover{background:#2c5468;color:#fff}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px 24px;margin:0}
+.dl dt{font-size:12px;font-weight:600;color:#52616B;text-transform:uppercase;letter-spacing:.04em}
+.dl dd{margin:4px 0 0;font-size:15px}
+.btn2{font:inherit;font-size:14px;font-weight:600;background:#fff;color:#214254;border:1px solid #D5DEE5;padding:0 16px;border-radius:8px;min-height:44px;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div style="font-family: Nunito, system-ui, sans-serif; color: #214254; display: flex; flex-wrap: wrap; min-height: 100vh">
+  <aside style="flex: 1 1 240px; max-width: 260px; background: #214254; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 16px; padding: 4px 6px 0">
+      <img src="assets/logo-unchk-horizontal-fond-sombre.png" alt="Université numérique Cheikh Hamidou Kane" style="display: block; width: 100%; max-width: 210px; height: auto">
+      <div style="display: flex; height: 4px; border-radius: 4px; overflow: hidden" aria-hidden="true"><span style="flex: 1; background: #086FB7"></span><span style="flex: 1; background: #00A346"></span><span style="flex: 1; background: #E08121"></span></div>
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: #a9c1d0">Plateforme de la coopération</div>
+    </div>
+    <nav class="nav" aria-label="Menu principal" style="display: flex; flex-direction: column; gap: 2px">
+      <a href="tableau-de-bord.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>Tableau de bord</a>
+      <a href="recherche-accords.html" aria-current="page" style="background: #2c5468; color: #fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>Accords</a>
+      <a href="nouvel-accord.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v8M8 12h8"></path></svg>Nouvel accord</a>
+      <a href="cartographie.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>Cartographie</a>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3 20a6 6 0 0 1 12 0M16 4a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"></path></svg>Partenaires</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v16H4z"></path><path d="M8 9h8M8 13h8M8 17h5"></path></svg>Modèles de documents</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12a7 7 0 0 0 .1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"></path></svg>Administration</span>
+      <a href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"></path></svg>Site public</a>
+    </nav>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <div style="font-size: 13px; color: #52616B"><a href="tableau-de-bord.html" style="color: #52616B">Tableau de bord</a> / <a href="recherche-accords.html" style="color: #52616B">Accords</a> / AC-2024-017</div>
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+          <span style="font-size: 13px; color: #52616B; font-variant-numeric: tabular-nums">AC-2024-017</span>
+          <span style="font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #FDF1E3; color: #B4600F">Échéance proche · 39 jours</span>
+          <span style="font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #E6F0F9; color: #0A5A96">Visible sur le site public</span>
+        </div>
+        <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 40px; line-height: 1.05; font-weight: 700; text-transform: uppercase; letter-spacing: .01em">Mobilité étudiante Master</h1>
+        <div style="font-size: 15px; color: #3d5361">Université Lumière Atlantique · Lyon, France</div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px">
+        <button type="button" class="btn2">Ajouter un avenant</button>
+        <a href="nouvel-accord.html" style="display: inline-flex; align-items: center; background: {{accent}}; color: #fff; text-decoration: none; padding: 0 18px; border-radius: 8px; font-weight: 800; font-size: 14px; min-height: 44px">Modifier l'accord</a>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+      <div style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+        <section style="background: #fff; border: 1px solid #E3E9EF; border-radius: 16px; box-shadow: 0 8px 24px rgba(33,66,84,.05); padding: 24px">
+          <h2 style="margin: 0 0 18px; font-size: 16px; font-weight: 600">Informations générales</h2>
+          <dl class="dl">
+            <div><dt>Type</dt><dd>Convention spécifique</dd></div>
+            <div><dt>Domaine</dt><dd>Mobilité étudiante</dd></div>
+            <div><dt>Accord parent</dt><dd><a href="fiche-accord.html">AC-2021-003 · Accord-cadre</a></dd></div>
+            <div><dt>Date de signature</dt><dd>12 janv. 2024</dd></div>
+            <div><dt>Entrée en vigueur</dt><dd>01 févr. 2024</dd></div>
+            <div><dt>Date de fin</dt><dd>12 janv. 2027</dd></div>
+            <div><dt>Signataire UNCHK</dt><dd>[NOM DU RECTEUR]</dd></div>
+            <div><dt>Signataire partenaire</dt><dd>[NOM DU PRÉSIDENT]</dd></div>
+            <div><dt>Reconduction</dt><dd>Tacite, 3 ans</dd></div>
+          </dl>
+          <div style="margin-top: 20px; padding-top: 18px; border-top: 1px solid #EEF2F5">
+            <div style="font-size: 12px; font-weight: 600; color: #52616B; text-transform: uppercase; letter-spacing: .04em">Objet</div>
+            <p style="margin: 6px 0 0; font-size: 15px; line-height: 1.55">Organiser chaque année la mobilité de 10 étudiants de Master entre les deux établissements, avec reconnaissance mutuelle des crédits et accompagnement pédagogique à distance.</p>
+          </div>
+        </section>
+
+        <section style="background: #fff; border: 1px solid #E3E9EF; border-radius: 16px; box-shadow: 0 8px 24px rgba(33,66,84,.05); padding: 24px">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px">
+            <h2 style="margin: 0; font-size: 16px; font-weight: 600">Activités</h2>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap" role="group" aria-label="Filtrer les activités">
+              <template data-for="tabs" data-as="t">
+                <button type="button" data-on-click="{{t.pick}}" aria-pressed="{{t.on}}" style="font: inherit; font-size: 13px; font-weight: 600; border-radius: 999px; padding: 0 14px; min-height: 36px; cursor: pointer; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}">{{t.label}}</button>
+              </template>
+              <button type="button" class="btn2" style="min-height: 36px; font-size: 13px">+ Activité</button>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column">
+            <template data-for="acts" data-as="a">
+              <div style="display: flex; flex-wrap: wrap; gap: 14px; padding: 14px 0; border-top: 1px solid #EEF2F5; align-items: flex-start">
+                <div style="width: 64px; flex: none; text-align: center; background: #F4F7FA; border-radius: 8px; padding: 6px 0"><div style="font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 600">{{a.day}}</div><div style="font-size: 12px; color: #52616B">{{a.month}}</div></div>
+                <div style="flex: 1 1 240px; min-width: 0"><div style="font-weight: 600; font-size: 15px">{{a.title}}</div><div style="color: #52616B; font-size: 13px; margin-top: 2px">{{a.meta}}</div></div>
+                <span style="font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: {{a.sbg}}; color: {{a.sfg}}">{{a.state}}</span>
+              </div>
+            </template>
+          </div>
+        </section>
+      </div>
+
+      <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+        <section style="background: #fff; border: 1px solid #E3E9EF; border-radius: 16px; box-shadow: 0 8px 24px rgba(33,66,84,.05); padding: 24px">
+          <h2 style="margin: 0 0 14px; font-size: 16px; font-weight: 600">Version scannée</h2>
+          <div style="display: flex; gap: 14px; align-items: center; padding: 14px; border: 1px solid #E3E9EF; border-radius: 10px">
+            <div style="width: 44px; height: 54px; flex: none; border-radius: 6px; background: #fbe9e7; color: #b42318; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">PDF</div>
+            <div style="min-width: 0"><div style="font-weight: 600; font-size: 14px; overflow-wrap: anywhere">AC-2024-017_convention_signee.pdf</div><div style="color: #52616B; font-size: 13px">2,4 Mo · déposé le 15 janv. 2024</div></div>
+          </div>
+          <div style="display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap">
+            <button type="button" class="btn2" style="flex: 1">Consulter</button>
+            <button type="button" class="btn2" style="flex: 1">Remplacer</button>
+          </div>
+        </section>
+
+        <section style="background: #fff; border: 1px solid #E3E9EF; border-radius: 16px; box-shadow: 0 8px 24px rgba(33,66,84,.05); padding: 24px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Comité de suivi</h2><button type="button" style="font: inherit; font-size: 13px; font-weight: 600; background: none; border: 0; color: #086FB7; cursor: pointer; min-height: 36px">Gérer</button></div>
+          <template data-for="committee" data-as="m">
+            <div style="display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid #EEF2F5">
+              <div style="width: 36px; height: 36px; flex: none; border-radius: 50%; background: {{m.bg}}; color: #214254; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px">{{m.ini}}</div>
+              <div style="font-size: 14px; min-width: 0"><div style="font-weight: 600">{{m.name}}</div><div style="color: #52616B; font-size: 13px">{{m.role}}</div></div>
+            </div>
+          </template>
+        </section>
+
+        <section style="background: #fff; border: 1px solid #E3E9EF; border-radius: 16px; box-shadow: 0 8px 24px rgba(33,66,84,.05); padding: 24px">
+          <h2 style="margin: 0 0 8px; font-size: 16px; font-weight: 600">Avenants</h2>
+          <div style="padding: 10px 0; border-top: 1px solid #EEF2F5; font-size: 14px"><div style="font-weight: 600">Avenant n°1 · quotas 2025</div><div style="color: #52616B; font-size: 13px">Signé le 03 sept. 2025 · PDF joint</div></div>
+          <div style="padding: 10px 0; border-top: 1px solid #EEF2F5; font-size: 14px; color: #52616B">Télécharger le <a href="index.html">modèle d'avenant</a></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</template>
+<script src="dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'Toutes' }; }
+  renderVals() {
+    const accent = this.props.accent ?? '#086FB7';
+    const all = [
+      { day: '10', month: 'déc. 2026', title: 'Réunion annuelle du comité de suivi', meta: 'Visioconférence · bilan des mobilités 2026', state: 'Programmée' },
+      { day: '15', month: 'janv. 2027', title: 'Appel à candidatures mobilité 2027', meta: 'Publication sur les deux plateformes', state: 'Programmée' },
+      { day: '28', month: 'nov. 2026', title: 'Atelier co-diplomation', meta: '12 participants · compte rendu joint', state: 'Réalisée' },
+      { day: '04', month: 'sept. 2026', title: 'Accueil de 8 étudiants en mobilité', meta: 'Semestre 1 · Master Génie logiciel', state: 'Réalisée' }
+    ];
+    const tab = this.state.tab;
+    const acts = all.filter((a) => tab === 'Toutes' || (tab === 'Programmées' ? a.state === 'Programmée' : a.state === 'Réalisée'))
+      .map((a) => ({ ...a, sbg: a.state === 'Réalisée' ? '#E5F6EC' : '#E6F0F9', sfg: a.state === 'Réalisée' ? '#007A35' : '#0A5A96' }));
+    const tabs = ['Toutes', 'Programmées', 'Réalisées'].map((label) => {
+      const on = tab === label;
+      return { label, on: on ? 'true' : 'false', bg: on ? accent : '#fff', fg: on ? '#fff' : '#3d5361', border: on ? accent : '#D5DEE5', pick: () => this.setState({ tab: label }) };
+    });
+    return {
+      accent, tabs, acts,
+      committee: [
+        { ini: 'FD', name: '[Responsable UNCHK]', role: 'Président du comité · UNCHK', bg: '#E5F6EC' },
+        { ini: 'ML', name: '[Responsable partenaire]', role: 'Co-président · Université Lumière Atlantique', bg: '#E6F0F9' },
+        { ini: 'AS', name: '[Chargé de mobilité]', role: 'Secrétaire · UNCHK', bg: '#E5F6EC' },
+        { ini: 'JR', name: '[Enseignant référent]', role: 'Membre · partenaire', bg: '#E6F0F9' }
+      ]
+    };
+  }
+}
+
+DCLite.mount(Component);
+</script>
+</body>
+</html>

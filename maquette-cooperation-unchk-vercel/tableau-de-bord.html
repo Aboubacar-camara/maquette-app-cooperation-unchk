@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tableau de bord – Coopération</title>
+<link rel="icon" href="assets/logo-unchk-carre.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F7FA}
+a{color:#086FB7}a:hover{color:#0A5A96}
+.nav a,.nav span{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;color:#c9d8e2;text-decoration:none;font-size:14px}
+.nav a:hover{background:#2c5468;color:#fff}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div style="font-family: Nunito, system-ui, sans-serif; color: #214254; display: flex; flex-wrap: wrap; min-height: 100vh">
+  <aside style="flex: 1 1 240px; max-width: 260px; background: #214254; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 16px; padding: 4px 6px 0">
+      <img src="assets/logo-unchk-horizontal-fond-sombre.png" alt="Université numérique Cheikh Hamidou Kane" style="display: block; width: 100%; max-width: 210px; height: auto">
+      <div style="display: flex; height: 4px; border-radius: 4px; overflow: hidden" aria-hidden="true"><span style="flex: 1; background: #086FB7"></span><span style="flex: 1; background: #00A346"></span><span style="flex: 1; background: #E08121"></span></div>
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: #a9c1d0">Plateforme de la coopération</div>
+    </div>
+    <nav class="nav" aria-label="Menu principal" style="display: flex; flex-direction: column; gap: 2px">
+      <a href="tableau-de-bord.html" aria-current="page" style="background: #2c5468; color: #fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>Tableau de bord</a>
+      <a href="recherche-accords.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>Accords</a>
+      <a href="nouvel-accord.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v8M8 12h8"></path></svg>Nouvel accord</a>
+      <a href="cartographie.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>Cartographie</a>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3 20a6 6 0 0 1 12 0M16 4a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"></path></svg>Partenaires</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v16H4z"></path><path d="M8 9h8M8 13h8M8 17h5"></path></svg>Modèles de documents</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12a7 7 0 0 0 .1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"></path></svg>Administration</span>
+      <a href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"></path></svg>Site public</a>
+    </nav>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; justify-content: space-between; padding: 16px 32px; background: #fff; border-bottom: 1px solid #E3E9EF">
+      <label style="display: flex; align-items: center; gap: 8px; flex: 1 1 280px; max-width: 420px; background: #F4F7FA; border-radius: 8px; padding: 10px 14px; color: #52616B; font-size: 14px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <input type="search" placeholder="Rechercher un accord, un partenaire, un pays…" aria-label="Recherche rapide" style="border: 0; background: transparent; outline: none; font: inherit; color: #214254; width: 100%">
+      </label>
+      <div style="display: flex; align-items: center; gap: 16px">
+        <span style="font-size: 12px; font-weight: 600; color: #B4600F; background: #FDF1E3; padding: 6px 10px; border-radius: 999px">Données fictives de démonstration</span>
+        <div style="display: flex; align-items: center; gap: 10px">
+          <div style="width: 36px; height: 36px; border-radius: 50%; background: #E6F0F9; color: #214254; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px">AC</div>
+          <div style="font-size: 13px"><div style="font-weight: 600">Aboubacar Camara</div><div style="color: #52616B">Gestionnaire coopération</div></div>
+        </div>
+      </div>
+    </header>
+
+    <div style="padding: 32px; display: flex; flex-direction: column; gap: 24px; max-width: 1180px; width: 100%; box-sizing: border-box">
+      <section style="display: flex; flex-wrap: wrap; background: #214254; border-radius: 22px; overflow: hidden">
+        <div style="flex: 1 1 440px; padding: 34px 38px; display: flex; flex-direction: column; justify-content: center; gap: 12px; color: #fff">
+          <div style="font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #7fd6a2">Bonjour Aboubacar</div>
+          <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 44px; line-height: 1; font-weight: 700; text-transform: uppercase">Tableau de bord de la coopération</h1>
+          <p style="margin: 0; color: #c9d8e2; font-size: 16px; line-height: 1.55; max-width: 520px">L'état des accords nationaux et internationaux de l'université, leurs échéances et leurs activités.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px">
+            <a href="nouvel-accord.html" style="display: inline-flex; align-items: center; background: {{accent}}; color: #fff; text-decoration: none; padding: 0 20px; border-radius: 999px; font-weight: 800; font-size: 14px; min-height: 44px">+ Enregistrer un accord</a>
+            <a href="recherche-accords.html" style="display: inline-flex; align-items: center; color: #fff; text-decoration: none; padding: 0 20px; border-radius: 999px; font-weight: 800; font-size: 14px; min-height: 44px; border: 1.5px solid rgba(255,255,255,.35)">Rechercher un accord</a>
+          </div>
+        </div>
+        <div style="flex: 1 1 320px; max-width: 480px; min-height: 230px; position: relative">
+          <img src="assets/unchk-batiment.jpg" alt="Bâtiment de l'UNCHK" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; height: 6px" aria-hidden="true"><span style="flex: 1; background: #086FB7"></span><span style="flex: 1; background: #00A346"></span><span style="flex: 1; background: #E08121"></span></div>
+        </div>
+      </section>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+        <template data-for="kpis" data-as="k">
+          <div style="background: #fff; border: 1px solid #E3E9EF; border-radius: 16px; box-shadow: 0 8px 24px rgba(33,66,84,.05); padding: 20px; display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #52616B; font-weight: 800; text-transform: uppercase; letter-spacing: .06em"><span style="width: 10px; height: 10px; border-radius: 3px; background: {{k.col}}" aria-hidden="true"></span>{{k.label}}</div>
+            <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 46px; line-height: 1; font-weight: 700; color: #214254">{{k.value}}</div>
+            <div style="font-size: 13px; color: #52616B">{{k.note}}</div>
+          </div>
+        </template>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px">
+        <section style="background: #fff; border: 1px solid #E3E9EF; border-radius: 16px; box-shadow: 0 8px 24px rgba(33,66,84,.05); padding: 24px">
+          <h2 style="margin: 0 0 18px; font-size: 17px; font-weight: 800">Accords par type</h2>
+          <div style="display: flex; flex-direction: column; gap: 14px">
+            <template data-for="types" data-as="t">
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <div style="display: flex; justify-content: space-between; font-size: 14px"><span>{{t.label}}</span><strong>{{t.n}}</strong></div>
+                <div style="height: 8px; background: #EEF2F5; border-radius: 99px"><div style="height: 8px; border-radius: 99px; background: {{accent}}; width: {{t.pct}}"></div></div>
+              </div>
+            </template>
+          </div>
+        </section>
+        <section style="background: #fff; border: 1px solid #E3E9EF; border-radius: 16px; box-shadow: 0 8px 24px rgba(33,66,84,.05); padding: 24px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px"><h2 style="margin: 0; font-size: 17px; font-weight: 800">Répartition géographique</h2><a href="cartographie.html" style="font-size: 13px; font-weight: 600">Voir la carte</a></div>
+          <div style="display: flex; flex-direction: column; gap: 14px">
+            <template data-for="zones" data-as="z">
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <div style="display: flex; justify-content: space-between; font-size: 14px"><span>{{z.label}}</span><strong>{{z.n}}</strong></div>
+                <div style="height: 8px; background: #EEF2F5; border-radius: 99px"><div style="height: 8px; border-radius: 99px; background: #00A346; width: {{z.pct}}"></div></div>
+              </div>
+            </template>
+          </div>
+        </section>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px">
+        <section style="background: #fff; border: 1px solid #E3E9EF; border-radius: 16px; box-shadow: 0 8px 24px rgba(33,66,84,.05); padding: 24px; overflow-x: auto">
+          <h2 style="margin: 0 0 14px; font-size: 17px; font-weight: 800">Accords arrivant à échéance</h2>
+          <table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 420px">
+            <thead><tr style="text-align: left; color: #52616B; font-size: 12px; text-transform: uppercase; letter-spacing: .04em"><th style="padding: 8px 0; font-weight: 600">Accord</th><th style="padding: 8px 0; font-weight: 600">Fin</th><th style="padding: 8px 0; font-weight: 600"></th></tr></thead>
+            <tbody>
+              <template data-for="expiring" data-as="e">
+                <tr style="border-top: 1px solid #EEF2F5">
+                  <td style="padding: 12px 8px 12px 0"><a href="fiche-accord.html" style="font-weight: 600; text-decoration: none">{{e.title}}</a><div style="color: #52616B; font-size: 13px">{{e.partner}}</div></td>
+                  <td style="padding: 12px 0; white-space: nowrap"><span style="color: #B4600F; background: #FDF1E3; padding: 4px 8px; border-radius: 6px; font-size: 13px; font-weight: 600">{{e.end}}</span></td>
+                  <td style="padding: 12px 0; text-align: right"><a href="fiche-accord.html" style="font-size: 13px; font-weight: 600">Renouveler</a></td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </section>
+        <section style="background: #fff; border: 1px solid #E3E9EF; border-radius: 16px; box-shadow: 0 8px 24px rgba(33,66,84,.05); padding: 24px">
+          <h2 style="margin: 0 0 14px; font-size: 17px; font-weight: 800">Activités récentes</h2>
+          <div style="display: flex; flex-direction: column">
+            <template data-for="activities" data-as="a">
+              <div style="display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid #EEF2F5">
+                <div style="width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; flex: none; background: {{a.dot}}"></div>
+                <div style="font-size: 14px"><div style="font-weight: 600">{{a.title}}</div><div style="color: #52616B; font-size: 13px">{{a.meta}}</div></div>
+              </div>
+            </template>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</template>
+<script src="dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      accent: this.props.accent ?? '#086FB7',
+      kpis: [
+        { label: 'Accords actifs', value: '48', note: 'sur 61 enregistrés', col: '#086FB7' },
+        { label: 'Partenaires', value: '36', note: 'universités, agences, entreprises', col: '#00A346' },
+        { label: 'Pays couverts', value: '14', note: 'dont 6 en Afrique', col: '#214254' },
+        { label: 'Échéance < 90 jours', value: '5', note: 'à renouveler ou clôturer', col: '#E08121' }
+      ],
+      types: [
+        { label: 'Accord-cadre', n: 22, pct: '100%' },
+        { label: 'Convention spécifique', n: 19, pct: '86%' },
+        { label: 'Mémorandum d\'entente', n: 12, pct: '55%' },
+        { label: 'Avenant', n: 8, pct: '36%' }
+      ],
+      zones: [
+        { label: 'Sénégal', n: 17, pct: '100%' },
+        { label: 'Afrique (hors Sénégal)', n: 14, pct: '82%' },
+        { label: 'Europe', n: 18, pct: '100%' },
+        { label: 'Amérique du Nord', n: 7, pct: '41%' },
+        { label: 'Asie', n: 5, pct: '29%' }
+      ],
+      expiring: [
+        { title: 'Mobilité étudiante Master', partner: 'Université Lumière Atlantique · France', end: '12 janv. 2027' },
+        { title: 'Accord-cadre de recherche', partner: 'Institut Sahel Numérique · Mali', end: '28 janv. 2027' },
+        { title: 'Formation des tuteurs', partner: 'Campus Numérique Francophone · Canada', end: '15 févr. 2027' },
+        { title: 'Stages en entreprise', partner: 'Teranga Tech · Sénégal', end: '02 mars 2027' }
+      ],
+      activities: [
+        { title: 'Atelier co-diplomation tenu', meta: 'Université Lumière Atlantique · 28 nov. 2026', dot: '#086FB7' },
+        { title: 'Avenant n°2 ajouté', meta: 'Institut Sahel Numérique · 21 nov. 2026', dot: '#00A346' },
+        { title: 'Réunion du comité de suivi programmée', meta: 'Campus Numérique Francophone · 10 déc. 2026', dot: '#E08121' },
+        { title: 'Version scannée déposée', meta: 'Teranga Tech · 18 nov. 2026', dot: '#52616B' }
+      ]
+    };
+  }
+}
+
+DCLite.mount(Component);
+</script>
+</body>
+</html>

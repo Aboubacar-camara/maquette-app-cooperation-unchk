@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accords – recherche multicritère</title>
+<link rel="icon" href="assets/logo-unchk-carre.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F7FA}
+a{color:#086FB7}a:hover{color:#0A5A96}
+.nav a,.nav span{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;color:#c9d8e2;text-decoration:none;font-size:14px}
+.nav a:hover{background:#2c5468;color:#fff}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#3d5361}
+.fld input,.fld select{font:inherit;font-weight:400;font-size:14px;color:#214254;border:1px solid #D5DEE5;border-radius:8px;padding:10px 12px;background:#fff;min-height:42px;box-sizing:border-box}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div style="font-family: Nunito, system-ui, sans-serif; color: #214254; display: flex; flex-wrap: wrap; min-height: 100vh">
+  <aside style="flex: 1 1 240px; max-width: 260px; background: #214254; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 16px; padding: 4px 6px 0">
+      <img src="assets/logo-unchk-horizontal-fond-sombre.png" alt="Université numérique Cheikh Hamidou Kane" style="display: block; width: 100%; max-width: 210px; height: auto">
+      <div style="display: flex; height: 4px; border-radius: 4px; overflow: hidden" aria-hidden="true"><span style="flex: 1; background: #086FB7"></span><span style="flex: 1; background: #00A346"></span><span style="flex: 1; background: #E08121"></span></div>
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: #a9c1d0">Plateforme de la coopération</div>
+    </div>
+    <nav class="nav" aria-label="Menu principal" style="display: flex; flex-direction: column; gap: 2px">
+      <a href="tableau-de-bord.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>Tableau de bord</a>
+      <a href="recherche-accords.html" aria-current="page" style="background: #2c5468; color: #fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>Accords</a>
+      <a href="nouvel-accord.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v8M8 12h8"></path></svg>Nouvel accord</a>
+      <a href="cartographie.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>Cartographie</a>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3 20a6 6 0 0 1 12 0M16 4a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"></path></svg>Partenaires</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v16H4z"></path><path d="M8 9h8M8 13h8M8 17h5"></path></svg>Modèles de documents</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12a7 7 0 0 0 .1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"></path></svg>Administration</span>
+      <a href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"></path></svg>Site public</a>
+    </nav>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+      <div>
+        <div style="font-size: 13px; color: #52616B"><a href="tableau-de-bord.html" style="color: #52616B">Tableau de bord</a> / Accords</div>
+        <h1 style="margin: 6px 0 0; font-family: 'Barlow Condensed', sans-serif; font-size: 40px; line-height: 1.05; font-weight: 700; text-transform: uppercase; letter-spacing: .01em">Accords de coopération</h1>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap">
+        <button type="button" style="font: inherit; font-size: 14px; font-weight: 600; background: #fff; color: #214254; border: 1px solid #D5DEE5; padding: 0 16px; border-radius: 8px; min-height: 44px">Exporter (CSV)</button>
+        <a href="nouvel-accord.html" style="display: inline-flex; align-items: center; background: {{accent}}; color: #fff; text-decoration: none; padding: 0 18px; border-radius: 8px; font-weight: 800; font-size: 14px; min-height: 44px">+ Nouvel accord</a>
+      </div>
+    </div>
+
+    <section aria-label="Filtres" style="background: #fff; border: 1px solid #E3E9EF; border-radius: 16px; box-shadow: 0 8px 24px rgba(33,66,84,.05); padding: 20px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px">
+        <label class="fld" style="grid-column: span 2">Mot-clé<input type="search" placeholder="Intitulé, partenaire, référence…" value="{{q}}" data-on-change="{{onSearch}}"></label>
+        <label class="fld">Type d'accord<select value="{{type}}" data-on-change="{{onType}}"><option value="">Tous les types</option><option>Accord-cadre</option><option>Convention spécifique</option><option>Mémorandum</option><option>Avenant</option></select></label>
+        <label class="fld">Zone<select value="{{zone}}" data-on-change="{{onZone}}"><option value="">Toutes les zones</option><option>Sénégal</option><option>Afrique</option><option>Europe</option><option>Amérique du Nord</option><option>Asie</option></select></label>
+        <label class="fld">Domaine<select><option>Tous les domaines</option><option>Mobilité</option><option>Recherche</option><option>Formation</option><option>Stages</option></select></label>
+        <label class="fld">Signé après le<input type="date"></label>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+        <span style="font-size: 13px; font-weight: 600; color: #3d5361; margin-right: 4px">Statut :</span>
+        <template data-for="chips" data-as="c">
+          <button type="button" data-on-click="{{c.pick}}" aria-pressed="{{c.on}}" style="font: inherit; font-size: 13px; font-weight: 600; border-radius: 999px; padding: 0 14px; min-height: 36px; cursor: pointer; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}">{{c.label}}</button>
+        </template>
+        <button type="button" data-on-click="{{reset}}" style="font: inherit; font-size: 13px; font-weight: 600; background: none; border: 0; color: #086FB7; margin-left: auto; min-height: 36px; cursor: pointer">Réinitialiser</button>
+      </div>
+    </section>
+
+    <section style="background: #fff; border: 1px solid #E3E9EF; border-radius: 16px; box-shadow: 0 8px 24px rgba(33,66,84,.05); overflow: hidden">
+      <div style="padding: 14px 20px; border-bottom: 1px solid #EEF2F5; font-size: 14px; color: #52616B"><strong style="color: #214254">{{count}}</strong> accord(s) trouvé(s)</div>
+      <div style="overflow-x: auto">
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 900px">
+          <thead><tr style="text-align: left; color: #52616B; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; background: #F7F9FB">
+            <th style="padding: 12px 20px; font-weight: 600">Réf.</th><th style="padding: 12px; font-weight: 600">Intitulé / partenaire</th><th style="padding: 12px; font-weight: 600">Pays</th><th style="padding: 12px; font-weight: 600">Type</th><th style="padding: 12px; font-weight: 600">Période</th><th style="padding: 12px; font-weight: 600">Statut</th><th style="padding: 12px 20px; font-weight: 600"></th>
+          </tr></thead>
+          <tbody>
+            <template data-for="rows" data-as="r">
+              <tr style="border-top: 1px solid #EEF2F5">
+                <td style="padding: 14px 20px; color: #52616B; font-variant-numeric: tabular-nums; white-space: nowrap">{{r.ref}}</td>
+                <td style="padding: 14px 12px"><a href="fiche-accord.html" style="font-weight: 600; text-decoration: none">{{r.title}}</a><div style="color: #52616B; font-size: 13px">{{r.partner}}</div></td>
+                <td style="padding: 14px 12px; white-space: nowrap">{{r.country}}</td>
+                <td style="padding: 14px 12px; white-space: nowrap">{{r.type}}</td>
+                <td style="padding: 14px 12px; white-space: nowrap; color: #3d5361">{{r.period}}</td>
+                <td style="padding: 14px 12px"><span style="font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; white-space: nowrap; background: {{r.sbg}}; color: {{r.sfg}}">{{r.status}}</span></td>
+                <td style="padding: 14px 20px; text-align: right"><a href="fiche-accord.html" style="font-size: 13px; font-weight: 600">Ouvrir</a></td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+      </div>
+      <template data-if="empty">
+        <div style="padding: 40px; text-align: center; color: #52616B; font-size: 14px">Aucun accord ne correspond à ces critères.</div>
+      </template>
+    </section>
+  </main>
+</div>
+</template>
+<script src="dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { q: '', type: '', zone: '', status: 'Tous' }; }
+  renderVals() {
+    const accent = this.props.accent ?? '#086FB7';
+    const S = {
+      'Actif': ['#E5F6EC', '#007A35'], 'Échéance proche': ['#FDF1E3', '#B4600F'],
+      'Expiré': ['#EEF1F4', '#3d5361'], 'En négociation': ['#E6F0F9', '#0A5A96']
+    };
+    const all = [
+      ['AC-2024-017', 'Mobilité étudiante Master', 'Université Lumière Atlantique', 'France', 'Europe', 'Convention spécifique', '2024 – 2027', 'Échéance proche'],
+      ['AC-2023-009', 'Accord-cadre de recherche', 'Institut Sahel Numérique', 'Mali', 'Afrique', 'Accord-cadre', '2023 – 2027', 'Échéance proche'],
+      ['AC-2025-031', 'Formation des tuteurs en ligne', 'Campus Numérique Francophone', 'Canada', 'Amérique du Nord', 'Convention spécifique', '2025 – 2028', 'Actif'],
+      ['AC-2025-004', 'Stages en entreprise', 'Teranga Tech', 'Sénégal', 'Sénégal', 'Mémorandum', '2025 – 2027', 'Actif'],
+      ['AC-2022-012', 'Co-diplomation Licence informatique', 'Université Hanse du Nord', 'Allemagne', 'Europe', 'Accord-cadre', '2022 – 2026', 'Expiré'],
+      ['AC-2026-002', 'Échange d\'enseignants', 'Université des Grands Lacs', 'Rwanda', 'Afrique', 'Accord-cadre', '—', 'En négociation'],
+      ['AC-2024-021', 'Avenant n°2 – extension recherche', 'Institut Sahel Numérique', 'Mali', 'Afrique', 'Avenant', '2024 – 2027', 'Actif'],
+      ['AC-2025-018', 'Laboratoire commun IA', 'Université de Séoul-Est', 'Corée du Sud', 'Asie', 'Convention spécifique', '2025 – 2029', 'Actif']
+    ];
+    const { q, type, zone, status } = this.state;
+    const ql = q.trim().toLowerCase();
+    const rows = all.filter((a) =>
+      (!ql || (a[0] + a[1] + a[2] + a[3]).toLowerCase().includes(ql)) &&
+      (!type || a[5].startsWith(type)) && (!zone || a[4] === zone) &&
+      (status === 'Tous' || a[7] === status)
+    ).map((a) => ({ ref: a[0], title: a[1], partner: a[2], country: a[3], type: a[5], period: a[6], status: a[7], sbg: S[a[7]][0], sfg: S[a[7]][1] }));
+    const chips = ['Tous', 'Actif', 'Échéance proche', 'En négociation', 'Expiré'].map((label) => {
+      const on = status === label;
+      return { label, on: on ? 'true' : 'false', bg: on ? accent : '#fff', fg: on ? '#fff' : '#3d5361', border: on ? accent : '#D5DEE5', pick: () => this.setState({ status: label }) };
+    });
+    return {
+      accent, q, type, zone, chips, rows, count: rows.length, empty: rows.length === 0,
+      onSearch: (e) => this.setState({ q: e.target.value }),
+      onType: (e) => this.setState({ type: e.target.value }),
+      onZone: (e) => this.setState({ zone: e.target.value }),
+      reset: () => this.setState({ q: '', type: '', zone: '', status: 'Tous' })
+    };
+  }
+}
+
+DCLite.mount(Component);
+</script>
+</body>
+</html>

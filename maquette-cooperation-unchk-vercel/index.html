@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coopération UNCHK – Accueil</title>
+<link rel="icon" href="assets/logo-unchk-carre.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#086FB7}a:hover{color:#0A5A96}
+.nav a{color:#214254;text-decoration:none;font-weight:700;font-size:15px;padding:10px 2px}
+.nav a:hover{color:#086FB7}
+.h2{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.01em;color:#214254;font-size:40px;line-height:1.05}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#007A35}
+@keyframes flow{to{stroke-dashoffset:-64}}
+.arc{stroke-dasharray:14 18;animation:flow 1.6s linear infinite}
+@keyframes ping{0%{transform:scale(.7);opacity:.85}80%,100%{transform:scale(2.8);opacity:0}}
+.ping{animation:ping 2.2s ease-out infinite}
+@media (prefers-reduced-motion:reduce){.arc,.ping{animation:none}}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div style="font-family: Nunito, system-ui, sans-serif; color: #214254">
+
+  <div style="background: #214254; color: #d6e2ea; font-size: 13px">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px">
+      <span>Service de la Coopération · Université numérique Cheikh Hamidou Kane</span>
+      <a href="tableau-de-bord.html" style="color: #fff; font-weight: 700; text-decoration: none">Espace gestionnaire →</a>
+    </div>
+  </div>
+
+  <header style="background: #fff; border-bottom: 1px solid #E3E9EF">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px">
+      <img src="assets/logo-unchk-horizontal.png" alt="Université numérique Cheikh Hamidou Kane" style="height: 56px; width: auto; display: block">
+      <nav class="nav" aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; align-items: center; gap: 26px">
+        <a href="index.html" style="color: #086FB7">Accueil</a><a href="#partenaires">Partenaires</a><a href="#carte">Cartographie</a><a href="#accords">Accords récents</a><a href="#documents">Documents</a>
+        <a href="#contact" style="background: #086FB7; color: #fff; padding: 0 20px; border-radius: 999px; min-height: 44px; display: inline-flex; align-items: center">Devenir partenaire</a>
+      </nav>
+    </div>
+  </header>
+
+  <section style="position: relative; overflow: hidden; background: #F4F7FA">
+    <svg aria-hidden="true" width="420" height="420" viewBox="0 0 420 420" fill="none" style="position: absolute; left: -90px; bottom: -150px; opacity: .14"><path d="M40 20v170a90 90 0 0 0 180 0V20" stroke="#086FB7" stroke-width="28" stroke-linecap="round"></path><path d="M90 60v130a40 40 0 0 0 80 0V60" stroke="#00A346" stroke-width="28" stroke-linecap="round"></path><path d="M220 400V230a90 90 0 0 1 180 0v170" stroke="#E08121" stroke-width="28" stroke-linecap="round"></path></svg>
+    <div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 64px 24px 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+      <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+        <div class="eyebrow">Coopération nationale &amp; internationale</div>
+        <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 64px; line-height: .98; color: #214254">Des partenariats qui relient l'université <span style="color: #086FB7">au Sénégal et au monde</span></h1>
+        <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #3d5361; max-width: 560px">Consultez les accords signés par l'UNCHK, découvrez nos partenaires et téléchargez les modèles officiels d'accord et d'avenant.</p>
+        <form role="search" style="margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 10px; background: #fff; border: 1px solid #E3E9EF; border-radius: 16px; padding: 10px; box-shadow: 0 12px 32px rgba(33,66,84,.08)">
+          <label style="flex: 2 1 220px; display: flex; flex-direction: column; gap: 2px; padding: 4px 10px; font-size: 12px; font-weight: 800; color: #52616B">Rechercher<input type="search" placeholder="Partenaire, pays, domaine…" style="border: 0; outline: none; font: inherit; font-size: 15px; font-weight: 600; color: #214254; padding: 4px 0"></label>
+          <label style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 2px; padding: 4px 10px; border-left: 1px solid #E3E9EF; font-size: 12px; font-weight: 800; color: #52616B">Type d'accord<select style="border: 0; outline: none; font: inherit; font-size: 15px; font-weight: 600; color: #214254; background: transparent; padding: 4px 0"><option>Tous</option><option>Accord-cadre</option><option>Convention spécifique</option><option>Mémorandum</option></select></label>
+          <button type="button" style="flex: 0 0 auto; font: inherit; font-weight: 800; font-size: 15px; background: #086FB7; color: #fff; border: 0; border-radius: 12px; padding: 0 26px; min-height: 52px; cursor: pointer">Rechercher</button>
+        </form>
+        <div style="display: flex; flex-wrap: wrap; gap: 36px; margin-top: 10px">
+          <div><div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 44px; line-height: 1; color: #086FB7">48</div><div style="font-size: 14px; font-weight: 700; color: #52616B">accords actifs</div></div>
+          <div><div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 44px; line-height: 1; color: #007A35">36</div><div style="font-size: 14px; font-weight: 700; color: #52616B">partenaires</div></div>
+          <div><div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 44px; line-height: 1; color: #B4600F">14</div><div style="font-size: 14px; font-weight: 700; color: #52616B">pays</div></div>
+        </div>
+      </div>
+      <div style="flex: 1 1 440px; min-width: 0; position: relative">
+        <img src="assets/unchk-batiment.jpg" alt="Bâtiment de l'Université numérique Cheikh Hamidou Kane" style="display: block; width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; border-radius: 28px 28px 28px 120px">
+        <div style="position: absolute; left: -18px; bottom: 28px; background: #fff; border-radius: 16px; padding: 14px 18px; box-shadow: 0 14px 34px rgba(33,66,84,.18); display: flex; gap: 12px; align-items: center">
+          <div style="display: flex; flex-direction: column; gap: 3px" aria-hidden="true"><span style="width: 26px; height: 5px; border-radius: 3px; background: #086FB7"></span><span style="width: 26px; height: 5px; border-radius: 3px; background: #00A346"></span><span style="width: 26px; height: 5px; border-radius: 3px; background: #E08121"></span></div>
+          <div><div style="font-weight: 800; font-size: 15px">Un réseau qui grandit</div><div style="font-size: 13px; color: #52616B">5 nouveaux accords en 2026</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="partenaires" style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 40px; display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+      <div style="display: flex; flex-direction: column; gap: 10px"><div class="eyebrow">Nos partenaires</div><h2 class="h2">Ils coopèrent avec l'UNCHK</h2></div>
+      <div role="group" aria-label="Filtrer par région" style="display: flex; flex-wrap: wrap; gap: 8px">
+        <template data-for="chips" data-as="c">
+          <button type="button" data-on-click="{{c.pick}}" aria-pressed="{{c.on}}" style="font: inherit; font-size: 14px; font-weight: 800; border-radius: 999px; padding: 0 18px; min-height: 42px; cursor: pointer; border: 1.5px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}">{{c.label}}</button>
+        </template>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 18px">
+      <template data-for="cards" data-as="p">
+        <article style="border: 1px solid #E3E9EF; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 14px; background: #fff">
+          <div style="display: flex; gap: 14px; align-items: center">
+            <div style="width: 52px; height: 52px; flex: none; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px; background: {{p.tint}}; color: {{p.ink}}">{{p.ini}}</div>
+            <div style="min-width: 0"><h3 style="margin: 0; font-size: 17px; font-weight: 800; line-height: 1.3">{{p.name}}</h3><div style="font-size: 14px; color: #52616B; font-weight: 600">{{p.country}}</div></div>
+          </div>
+          <div style="font-size: 15px; color: #3d5361">{{p.domains}}</div>
+          <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: #52616B; padding-top: 12px; border-top: 1px solid #EEF2F5"><span>{{p.kind}}</span><span>{{p.n}} accord(s) · depuis {{p.since}}</span></div>
+        </article>
+      </template>
+    </div>
+  </section>
+
+  <section id="carte" style="background: #18323f; color: #fff; margin-top: 48px; overflow: hidden">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 28px">
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; justify-content: space-between">
+        <div style="display: flex; flex-direction: column; gap: 10px; max-width: 620px">
+          <div class="eyebrow" style="color: #7fd6a2">Cartographie des partenariats</div>
+          <h2 class="h2" style="color: #fff; font-size: 46px">Depuis Dakar, un réseau ouvert sur le monde</h2>
+          <p style="margin: 0; color: #c9d8e2; font-size: 16px; line-height: 1.6">Chaque ligne relie l'UNCHK à un partenaire. Choisissez une région ou cliquez sur une ville.</p>
+        </div>
+        <div role="group" aria-label="Filtrer par région" style="display: flex; flex-wrap: wrap; gap: 8px">
+          <template data-for="regs" data-as="g">
+            <button type="button" data-on-click="{{g.pick}}" aria-pressed="{{g.on}}" style="font: inherit; font-weight: 800; font-size: 14px; border-radius: 999px; padding: 0 16px; min-height: 40px; cursor: pointer; border: 1.5px solid {{g.border}}; background: {{g.bg}}; color: {{g.fg}}">{{g.label}}</button>
+          </template>
+        </div>
+      </div>
+
+      <div style="position: relative; border-radius: 26px; background: #1d3b4b; border: 1px solid rgba(255,255,255,.08); overflow: hidden">
+        <div style="position: relative; width: 100%; aspect-ratio: 3600 / 1360">
+          <img src="assets/monde-points.svg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
+          <svg aria-hidden="true" viewBox="0 0 3600 1360" preserveAspectRatio="none" fill="none" stroke-linecap="round" style="position: absolute; inset: 0; width: 100%; height: 100%">
+            <path class="arc" d="M1626 653 Q1673 632 1720 674" stroke="#E08121" stroke-width="{{a.bkow}}" stroke-opacity="{{a.bko}}"></path>
+            <path class="arc" d="M1626 653 Q1693 647 1760 746" stroke="#E08121" stroke-width="{{a.abjw}}" stroke-opacity="{{a.abj}}"></path>
+            <path class="arc" d="M1626 653 Q1863 575 2101 820" stroke="#E08121" stroke-width="{{a.kglw}}" stroke-opacity="{{a.kgl}}"></path>
+            <path class="arc" d="M1626 653 Q1737 375 1848 342" stroke="#4fa3e0" stroke-width="{{a.lyow}}" stroke-opacity="{{a.lyo}}"></path>
+            <path class="arc" d="M1626 653 Q1757 312 1888 269" stroke="#4fa3e0" stroke-width="{{a.brmw}}" stroke-opacity="{{a.brm}}"></path>
+            <path class="arc" d="M1626 653 Q1345 294 1064 345" stroke="#4fa3e0" stroke-width="{{a.mtlw}}" stroke-opacity="{{a.mtl}}"></path>
+            <path class="arc" d="M1626 653 Q1101 137 577 324" stroke="#4fa3e0" stroke-width="{{a.seaw}}" stroke-opacity="{{a.sea}}"></path>
+            <path class="arc" d="M1626 653 Q1538 675 1451 880" stroke="#4fa3e0" stroke-width="{{a.recw}}" stroke-opacity="{{a.rec}}"></path>
+            <path class="arc" d="M1626 653 Q2348 71 3070 424" stroke="#4fa3e0" stroke-width="{{a.selw}}" stroke-opacity="{{a.sel}}"></path>
+            <path class="arc" d="M1626 653 Q2246 275 2867 692" stroke="#4fa3e0" stroke-width="{{a.sgnw}}" stroke-opacity="{{a.sgn}}"></path>
+          </svg>
+          <template data-for="cities" data-as="c">
+            <button type="button" data-on-click="{{c.pick}}" aria-pressed="{{c.on}}" aria-label="{{c.aria}}" style="position: absolute; left: {{c.x}}; top: {{c.y}}; width: 34px; height: 34px; margin: -17px 0 0 -17px; padding: 0; border: 0; background: none; cursor: pointer; opacity: {{c.op}}">
+              <span class="ping" style="position: absolute; left: 9px; top: 9px; width: 16px; height: 16px; border-radius: 50%; background: {{c.col}}"></span>
+              <span style="position: absolute; left: {{c.dotPos}}; top: {{c.dotPos}}; width: {{c.dot}}; height: {{c.dot}}; border-radius: 50%; background: {{c.col}}; border: 2.5px solid #fff; box-sizing: border-box"></span>
+            </button>
+          </template>
+          <div style="position: absolute; left: {{lblX}}; top: {{lblY}}; transform: translate(-50%, -150%); background: #fff; color: #214254; font-size: 13px; font-weight: 800; padding: 5px 10px; border-radius: 8px; white-space: nowrap; pointer-events: none; box-shadow: 0 6px 16px rgba(0,0,0,.25)">{{selCity}}</div>
+        </div>
+
+        <div style="position: absolute; left: 20px; bottom: 20px; width: 300px; max-width: calc(100% - 40px); background: rgba(24,50,63,.86); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.14); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #a9c1d0"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{selCol}}"></span>{{selRegion}} · {{selCountry}}</div>
+          <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 30px; line-height: 1; text-transform: uppercase">{{selCity}}</div>
+          <div style="font-size: 15px; font-weight: 700; color: #e6eef3">{{selPartner}}</div>
+          <div style="display: flex; gap: 18px; padding-top: 10px; margin-top: 4px; border-top: 1px solid rgba(255,255,255,.14)">
+            <div><div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 30px; line-height: 1">{{selN}}</div><div style="font-size: 12px; color: #a9c1d0; font-weight: 700">accords actifs</div></div>
+            <div><div style="font-size: 15px; font-weight: 800; padding-top: 6px">{{selDomain}}</div><div style="font-size: 12px; color: #a9c1d0; font-weight: 700">domaine principal</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px">
+        <template data-for="regStats" data-as="s">
+          <div style="border-radius: 16px; padding: 16px 18px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); display: flex; align-items: center; gap: 14px">
+            <span style="width: 10px; height: 34px; border-radius: 6px; background: {{s.col}}" aria-hidden="true"></span>
+            <div><div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 30px; line-height: 1">{{s.n}}</div><div style="font-size: 13px; color: #c9d8e2; font-weight: 700">{{s.label}}</div></div>
+          </div>
+        </template>
+      </div>
+    </div>
+  </section>
+
+  <section id="accords" style="max-width: 1240px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; flex-direction: column; gap: 10px"><div class="eyebrow">Accords récents</div><h2 class="h2">Dernières conventions signées</h2></div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px">
+      <template data-for="recent" data-as="r">
+        <article style="background: #F4F7FA; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 800"><span style="color: #007A35">{{r.type}}</span><span style="color: #52616B">{{r.date}}</span></div>
+          <h3 style="margin: 0; font-size: 20px; font-weight: 800; line-height: 1.3">{{r.title}}</h3>
+          <div style="font-size: 15px; color: #3d5361">{{r.partner}}</div>
+          <a href="#documents" style="margin-top: 6px; font-weight: 800; font-size: 14px">Voir la fiche publique →</a>
+        </article>
+      </template>
+    </div>
+  </section>
+
+  <section style="background: #F4F7FA">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 48px">
+      <div id="documents" style="display: flex; flex-direction: column; gap: 14px">
+        <div class="eyebrow">Ressources</div>
+        <h2 class="h2" style="font-size: 34px">Documents à télécharger</h2>
+        <template data-for="docs" data-as="d">
+          <a href="#documents" style="display: flex; justify-content: space-between; align-items: center; gap: 14px; background: #fff; border: 1px solid #E3E9EF; border-radius: 14px; padding: 16px 18px; text-decoration: none; color: #214254">
+            <span><span style="display: block; font-weight: 800; font-size: 16px">{{d.title}}</span><span style="font-size: 13px; color: #52616B">{{d.meta}}</span></span>
+            <span style="font-size: 12px; font-weight: 800; color: #086FB7; background: #E6F0F9; padding: 6px 10px; border-radius: 8px">{{d.ext}}</span>
+          </a>
+        </template>
+      </div>
+      <form id="contact" style="margin: 0; background: #fff; border-radius: 22px; padding: 30px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 14px 34px rgba(33,66,84,.08)">
+        <div class="eyebrow" style="color: #B4600F">Contact</div>
+        <h2 class="h2" style="font-size: 34px">Devenir partenaire</h2>
+        <p style="margin: 0; font-size: 15px; color: #52616B">Le Service de la Coopération vous répond dans les meilleurs délais.</p>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 800">Établissement<input type="text" style="font: inherit; font-weight: 600; font-size: 15px; border: 1.5px solid #D5DEE5; border-radius: 10px; padding: 12px 14px; min-height: 46px; box-sizing: border-box"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 800">E-mail professionnel<input type="email" style="font: inherit; font-weight: 600; font-size: 15px; border: 1.5px solid #D5DEE5; border-radius: 10px; padding: 12px 14px; min-height: 46px; box-sizing: border-box"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 800">Votre projet de coopération<textarea rows="3" style="font: inherit; font-weight: 600; font-size: 15px; border: 1.5px solid #D5DEE5; border-radius: 10px; padding: 12px 14px"></textarea></label>
+        <button type="button" style="align-self: flex-start; font: inherit; font-weight: 800; font-size: 15px; background: #086FB7; color: #fff; border: 0; border-radius: 999px; padding: 0 26px; min-height: 48px; cursor: pointer">Envoyer ma demande</button>
+      </form>
+    </div>
+  </section>
+
+  <footer style="background: #214254; color: #c9d8e2">
+    <div style="display: flex; height: 5px" aria-hidden="true"><span style="flex: 1; background: #086FB7"></span><span style="flex: 1; background: #00A346"></span><span style="flex: 1; background: #E08121"></span></div>
+    <div style="max-width: 1240px; margin: 0 auto; padding: 44px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; align-items: flex-start">
+      <img src="assets/logo-unchk-horizontal-fond-sombre.png" alt="Université numérique Cheikh Hamidou Kane" style="height: 60px; width: auto; display: block">
+      <div style="font-size: 14px; line-height: 1.8"><div style="color: #fff; font-weight: 800">Service de la Coopération</div><div>[ADRESSE POSTALE]</div><div>[E-MAIL] · [TÉLÉPHONE]</div></div>
+      <div style="font-size: 14px; line-height: 1.8"><div style="color: #fff; font-weight: 800">Liens utiles</div><div><a href="#documents" style="color: #c9d8e2">Modèles d'accord</a></div><div><a href="tableau-de-bord.html" style="color: #c9d8e2">Espace gestionnaire</a></div></div>
+    </div>
+    <div style="border-top: 1px solid rgba(255,255,255,.12); text-align: center; padding: 14px; font-size: 13px">Maquette · données fictives de démonstration</div>
+  </footer>
+</div>
+</template>
+<script src="dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { region: 'Toutes', reg: 'Toutes', city: 'dkr' }; }
+  renderVals() {
+    const T = { 'Sénégal': ['#E5F6EC', '#007A35'], 'Afrique': ['#FDF1E3', '#B4600F'], 'Europe': ['#E6F0F9', '#086FB7'], 'Amériques': ['#E6F0F9', '#0A5A96'], 'Asie': ['#EEF1F4', '#214254'] };
+    const all = [
+      ['Université Lumière Atlantique', 'France', 'Europe', 'Université', 'Mobilité étudiante · co-diplomation', 6, '2021'],
+      ['Institut Sahel Numérique', 'Mali', 'Afrique', 'Institut', 'Recherche · formation à distance', 6, '2023'],
+      ['Teranga Tech', 'Sénégal', 'Sénégal', 'Entreprise', 'Stages · insertion professionnelle', 5, '2025'],
+      ['Campus Numérique Francophone', 'Canada', 'Amériques', 'Organisation', 'Formation des tuteurs en ligne', 4, '2025'],
+      ['Université des Grands Lacs', 'Rwanda', 'Afrique', 'Université', 'Échange d\'enseignants', 4, '2026'],
+      ['Université de Séoul-Est', 'Corée du Sud', 'Asie', 'Université', 'Laboratoire commun en IA', 3, '2025']
+    ];
+    const region = this.state.region;
+    const cards = all.filter((a) => region === 'Toutes' || a[2] === region).map((a) => ({
+      name: a[0], country: a[1], kind: a[3], domains: a[4], n: a[5], since: a[6],
+      ini: a[0].split(' ').filter((w) => w.length > 3).slice(0, 2).map((w) => w[0]).join(''), tint: T[a[2]][0], ink: T[a[2]][1]
+    }));
+    const chips = ['Toutes', 'Sénégal', 'Afrique', 'Europe', 'Amériques', 'Asie'].map((label) => {
+      const on = region === label;
+      return { label, on: on ? 'true' : 'false', bg: on ? '#214254' : '#fff', fg: on ? '#fff' : '#214254', border: on ? '#214254' : '#D5DEE5', pick: () => this.setState({ region: label }) };
+    });
+    const CITIES = [
+      ['dkr', 'Dakar', "Sénégal", 'Sénégal', 45.16, 48.02],
+      ['bko', 'Bamako', "Mali", 'Afrique', 47.78, 49.53],
+      ['abj', 'Abidjan', "Côte d'Ivoire", 'Afrique', 48.89, 54.88],
+      ['kgl', 'Kigali', "Rwanda", 'Afrique', 58.35, 60.26],
+      ['lyo', 'Lyon', "France", 'Europe', 51.34, 25.18],
+      ['brm', 'Brême', "Allemagne", 'Europe', 52.44, 19.79],
+      ['mtl', 'Montréal', "Canada", 'Amériques', 29.56, 25.37],
+      ['sea', 'Seattle', "États-Unis", 'Amériques', 16.03, 23.82],
+      ['rec', 'Recife', "Brésil", 'Amériques', 40.31, 64.74],
+      ['sel', 'Séoul', "Corée du Sud", 'Asie', 85.27, 31.20],
+      ['sgn', 'Hô Chi Minh-Ville', "Viêt Nam", 'Asie', 79.64, 50.88]
+    ];
+    const INFO = {
+      dkr: ['Université du Fleuve, Teranga Tech et 7 autres', 17, 'Formation'], bko: ['Institut Sahel Numérique', 6, 'Recherche'], abj: ['École Supérieure du Golfe', 4, 'Mobilité'],
+      kgl: ['Université des Grands Lacs', 4, 'Mobilité'], lyo: ['Université Lumière Atlantique', 6, 'Co-diplomation'], brm: ['Université Hanse du Nord', 5, 'Recherche'],
+      mtl: ['Campus Numérique Francophone', 4, 'Formation à distance'], sea: ['Collège Pacifique Ouest', 3, 'Mobilité'], rec: ['Universidade do Atlântico', 2, 'Recherche'],
+      sel: ['Université de Séoul-Est', 3, 'Intelligence artificielle'], sgn: ['Institut Delta Tech', 2, 'Formation']
+    };
+    const RC = { 'Sénégal': '#00A346', 'Afrique': '#E08121', 'Europe': '#4fa3e0', 'Amériques': '#4fa3e0', 'Asie': '#4fa3e0' };
+    const reg = this.state.reg, selId = this.state.city;
+    const sc = CITIES.find((c) => c[0] === selId) || CITIES[0];
+    const inReg = (r) => reg === 'Toutes' || r === reg || r === 'Sénégal';
+    const a = {};
+    CITIES.slice(1).forEach((c) => { const hot = c[0] === selId || (reg !== 'Toutes' && c[3] === reg); a[c[0]] = inReg(c[3]) ? (hot ? 1 : .55) : .1; a[c[0] + 'w'] = hot ? 9 : 5; });
+    const cities = CITIES.map((c) => ({
+      x: c[4] + '%', y: c[5] + '%', col: RC[c[3]], on: c[0] === selId ? 'true' : 'false', aria: c[1] + ', ' + c[2],
+      op: inReg(c[3]) ? 1 : .3, dot: c[0] === 'dkr' || c[0] === selId ? '18px' : '14px', dotPos: c[0] === 'dkr' || c[0] === selId ? '8px' : '10px',
+      pick: () => this.setState({ city: c[0] })
+    }));
+    const counts = { 'Sénégal': 17, 'Afrique': 14, 'Europe': 18, 'Amériques': 9, 'Asie': 5 };
+    return {
+      chips, cards,
+      a, cities, lblX: sc[4] + '%', lblY: sc[5] + '%', selCity: sc[1], selCountry: sc[2], selRegion: sc[3], selCol: RC[sc[3]],
+      selPartner: INFO[sc[0]][0], selN: INFO[sc[0]][1], selDomain: INFO[sc[0]][2],
+      regs: ['Toutes', 'Afrique', 'Europe', 'Amériques', 'Asie'].map((label) => ({ label, on: reg === label ? 'true' : 'false', bg: reg === label ? '#fff' : 'transparent', fg: reg === label ? '#214254' : '#fff', border: reg === label ? '#fff' : 'rgba(255,255,255,.3)', pick: () => this.setState({ reg: label, city: label === 'Toutes' ? 'dkr' : (CITIES.find((c) => c[3] === label) || CITIES[0])[0] }) })),
+      regStats: Object.keys(counts).map((k) => ({ label: k === 'Sénégal' ? 'accords au Sénégal' : 'accords · ' + k, n: counts[k], col: RC[k] === '#4fa3e0' ? '#086FB7' : RC[k] })),
+      recent: [
+        { type: 'Accord-cadre', date: 'Nov. 2026', title: 'Échange d\'enseignants et co-encadrement de thèses', partner: 'Université des Grands Lacs · Rwanda' },
+        { type: 'Convention spécifique', date: 'Oct. 2026', title: 'Laboratoire commun en intelligence artificielle', partner: 'Université de Séoul-Est · Corée du Sud' },
+        { type: 'Mémorandum', date: 'Sept. 2026', title: 'Stages et insertion des diplômés', partner: 'Teranga Tech · Sénégal' }
+      ],
+      docs: [
+        { title: 'Liste des conventions signées', meta: 'Mise à jour : [DATE]', ext: 'PDF' },
+        { title: 'Modèle d\'accord de coopération', meta: 'Version officielle', ext: 'DOCX' },
+        { title: 'Modèle d\'avenant', meta: 'Version officielle', ext: 'DOCX' }
+      ]
+    };
+  }
+}
+
+DCLite.mount(Component);
+</script>
+</body>
+</html>

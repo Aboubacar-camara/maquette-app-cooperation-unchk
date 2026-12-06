@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartographie des partenariats – Gestion</title>
+<link rel="icon" href="assets/logo-unchk-carre.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F7FA}
+a{color:#086FB7}a:hover{color:#0A5A96}
+.nav a,.nav span{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;color:#c9d8e2;text-decoration:none;font-size:14px}
+.nav a:hover{background:#2c5468;color:#fff}
+@keyframes flow{to{stroke-dashoffset:-64}}
+.arc{stroke-dasharray:14 18;animation:flow 1.6s linear infinite}
+@keyframes ping{0%{transform:scale(.7);opacity:.85}80%,100%{transform:scale(2.8);opacity:0}}
+.ping{animation:ping 2.2s ease-out infinite}
+@media (prefers-reduced-motion:reduce){.arc,.ping{animation:none}}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:800;color:#3d5361}
+.fld select{font:inherit;font-weight:600;font-size:14px;color:#214254;border:1.5px solid #D5DEE5;border-radius:10px;padding:9px 12px;background:#fff;min-height:42px}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div style="font-family: Nunito, system-ui, sans-serif; color: #214254; display: flex; flex-wrap: wrap; min-height: 100vh">
+  <aside style="flex: 1 1 240px; max-width: 260px; background: #214254; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 16px; padding: 4px 6px 0">
+      <img src="assets/logo-unchk-horizontal-fond-sombre.png" alt="Université numérique Cheikh Hamidou Kane" style="display: block; width: 100%; max-width: 210px; height: auto">
+      <div style="display: flex; height: 4px; border-radius: 4px; overflow: hidden" aria-hidden="true"><span style="flex: 1; background: #086FB7"></span><span style="flex: 1; background: #00A346"></span><span style="flex: 1; background: #E08121"></span></div>
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: #a9c1d0">Plateforme de la coopération</div>
+    </div>
+    <nav class="nav" aria-label="Menu principal" style="display: flex; flex-direction: column; gap: 2px">
+      <a href="tableau-de-bord.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>Tableau de bord</a>
+      <a href="recherche-accords.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>Accords</a>
+      <a href="nouvel-accord.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v8M8 12h8"></path></svg>Nouvel accord</a>
+      <a href="cartographie.html" aria-current="page" style="background: #2c5468; color: #fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>Cartographie</a>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3 20a6 6 0 0 1 12 0M16 4a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"></path></svg>Partenaires</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v16H4z"></path><path d="M8 9h8M8 13h8M8 17h5"></path></svg>Modèles de documents</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12a7 7 0 0 0 .1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"></path></svg>Administration</span>
+      <a href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"></path></svg>Site public</a>
+    </nav>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+      <div>
+        <div style="font-size: 13px; color: #52616B"><a href="tableau-de-bord.html" style="color: #52616B">Tableau de bord</a> / Cartographie</div>
+        <h1 style="margin: 6px 0 0; font-family: 'Barlow Condensed', sans-serif; font-size: 40px; line-height: 1.05; font-weight: 700; text-transform: uppercase">Cartographie des partenariats</h1>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px">
+        <button type="button" style="font: inherit; font-size: 14px; font-weight: 800; background: #fff; color: #214254; border: 1.5px solid #D5DEE5; padding: 0 16px; border-radius: 10px; min-height: 44px; cursor: pointer">Exporter la carte (PNG)</button>
+        <a href="index.html#carte" style="display: inline-flex; align-items: center; background: {{accent}}; color: #fff; text-decoration: none; padding: 0 18px; border-radius: 10px; font-weight: 800; font-size: 14px; min-height: 44px">Voir la version publique</a>
+      </div>
+    </div>
+
+    <section aria-label="Filtres" style="background: #fff; border: 1px solid #E3E9EF; border-radius: 16px; padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; box-shadow: 0 8px 24px rgba(33,66,84,.05)">
+      <div role="group" aria-label="Région" style="display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 420px">
+        <template data-for="regs" data-as="g">
+          <button type="button" data-on-click="{{g.pick}}" aria-pressed="{{g.on}}" style="font: inherit; font-weight: 800; font-size: 13px; border-radius: 999px; padding: 0 14px; min-height: 38px; cursor: pointer; border: 1.5px solid {{g.border}}; background: {{g.bg}}; color: {{g.fg}}">{{g.label}}</button>
+        </template>
+      </div>
+      <label class="fld">Type d'accord<select><option>Tous les types</option><option>Accord-cadre</option><option>Convention spécifique</option><option>Mémorandum</option></select></label>
+      <label class="fld">Statut<select><option>En vigueur</option><option>Échéance proche</option><option>Tous</option></select></label>
+      <label class="fld">Domaine<select><option>Tous</option><option>Mobilité</option><option>Recherche</option><option>Formation</option></select></label>
+    </section>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+      <section style="flex: 3 1 620px; min-width: 0; position: relative; border-radius: 20px; background: #18323f; overflow: hidden">
+        <div style="position: relative; width: 100%; aspect-ratio: 3600 / 1360">
+          <img src="assets/monde-points.svg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
+          <svg aria-hidden="true" viewBox="0 0 3600 1360" preserveAspectRatio="none" fill="none" stroke-linecap="round" style="position: absolute; inset: 0; width: 100%; height: 100%">
+            <path class="arc" d="M1626 653 Q1673 632 1720 674" stroke="#E08121" stroke-width="{{a.bkow}}" stroke-opacity="{{a.bko}}"></path>
+            <path class="arc" d="M1626 653 Q1693 647 1760 746" stroke="#E08121" stroke-width="{{a.abjw}}" stroke-opacity="{{a.abj}}"></path>
+            <path class="arc" d="M1626 653 Q1863 575 2101 820" stroke="#E08121" stroke-width="{{a.kglw}}" stroke-opacity="{{a.kgl}}"></path>
+            <path class="arc" d="M1626 653 Q1737 375 1848 342" stroke="#4fa3e0" stroke-width="{{a.lyow}}" stroke-opacity="{{a.lyo}}"></path>
+            <path class="arc" d="M1626 653 Q1757 312 1888 269" stroke="#4fa3e0" stroke-width="{{a.brmw}}" stroke-opacity="{{a.brm}}"></path>
+            <path class="arc" d="M1626 653 Q1345 294 1064 345" stroke="#4fa3e0" stroke-width="{{a.mtlw}}" stroke-opacity="{{a.mtl}}"></path>
+            <path class="arc" d="M1626 653 Q1101 137 577 324" stroke="#4fa3e0" stroke-width="{{a.seaw}}" stroke-opacity="{{a.sea}}"></path>
+            <path class="arc" d="M1626 653 Q1538 675 1451 880" stroke="#4fa3e0" stroke-width="{{a.recw}}" stroke-opacity="{{a.rec}}"></path>
+            <path class="arc" d="M1626 653 Q2348 71 3070 424" stroke="#4fa3e0" stroke-width="{{a.selw}}" stroke-opacity="{{a.sel}}"></path>
+            <path class="arc" d="M1626 653 Q2246 275 2867 692" stroke="#4fa3e0" stroke-width="{{a.sgnw}}" stroke-opacity="{{a.sgn}}"></path>
+          </svg>
+          <template data-for="cities" data-as="c">
+            <button type="button" data-on-click="{{c.pick}}" aria-pressed="{{c.on}}" aria-label="{{c.aria}}" style="position: absolute; left: {{c.x}}; top: {{c.y}}; width: 34px; height: 34px; margin: -17px 0 0 -17px; padding: 0; border: 0; background: none; cursor: pointer; opacity: {{c.op}}">
+              <span class="ping" style="position: absolute; left: 9px; top: 9px; width: 16px; height: 16px; border-radius: 50%; background: {{c.col}}"></span>
+              <span style="position: absolute; left: {{c.dotPos}}; top: {{c.dotPos}}; width: {{c.dot}}; height: {{c.dot}}; border-radius: 50%; background: {{c.col}}; border: 2.5px solid #fff; box-sizing: border-box"></span>
+            </button>
+          </template>
+          <div style="position: absolute; left: {{lblX}}; top: {{lblY}}; transform: translate(-50%, -150%); background: #fff; color: #214254; font-size: 13px; font-weight: 800; padding: 5px 10px; border-radius: 8px; white-space: nowrap; pointer-events: none; box-shadow: 0 6px 16px rgba(0,0,0,.25)">{{selCity}}</div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 18px; padding: 14px 18px; border-top: 1px solid rgba(255,255,255,.1); font-size: 13px; font-weight: 700; color: #c9d8e2">
+          <span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #00A346"></span>Sénégal (siège : Dakar)</span>
+          <span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #E08121"></span>Afrique</span>
+          <span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #4fa3e0"></span>Europe, Amériques, Asie</span>
+          <span style="margin-left: auto">Ligne épaisse = ville sélectionnée</span>
+        </div>
+      </section>
+
+      <aside style="flex: 1 1 300px; min-width: 0; background: #fff; border: 1px solid #E3E9EF; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 8px 24px rgba(33,66,84,.05)">
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #52616B"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{selCol}}"></span>{{selRegion}} · {{selCountry}}</div>
+        <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 34px; line-height: 1; text-transform: uppercase">{{selCity}}</div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <div style="background: #F4F7FA; border-radius: 12px; padding: 12px"><div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 30px; line-height: 1">{{selN}}</div><div style="font-size: 12px; font-weight: 800; color: #52616B">accords actifs</div></div>
+          <div style="background: #FDF1E3; border-radius: 12px; padding: 12px"><div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 30px; line-height: 1; color: #B4600F">{{selSoon}}</div><div style="font-size: 12px; font-weight: 800; color: #52616B">échéance &lt; 90 j</div></div>
+        </div>
+        <div style="font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #52616B; margin-top: 4px">Accords dans cette ville</div>
+        <div style="display: flex; flex-direction: column">
+          <template data-for="selAccords" data-as="x">
+            <a href="fiche-accord.html" style="display: block; padding: 12px 0; border-top: 1px solid #EEF2F5; text-decoration: none; color: #214254"><span style="display: block; font-weight: 800; font-size: 15px">{{x.t}}</span><span style="font-size: 13px; color: #52616B">{{x.p}}</span></a>
+          </template>
+        </div>
+        <a href="recherche-accords.html" style="margin-top: auto; font-weight: 800; font-size: 14px">Ouvrir dans la recherche multicritère →</a>
+      </aside>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px">
+      <template data-for="regStats" data-as="s">
+        <div style="background: #fff; border: 1px solid #E3E9EF; border-radius: 16px; padding: 16px 18px; display: flex; align-items: center; gap: 14px">
+          <span style="width: 8px; height: 36px; border-radius: 6px; background: {{s.col}}" aria-hidden="true"></span>
+          <div><div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 30px; line-height: 1">{{s.n}}</div><div style="font-size: 13px; color: #52616B; font-weight: 800">{{s.label}}</div></div>
+        </div>
+      </template>
+    </div>
+  </main>
+</div>
+</template>
+<script src="dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { reg: 'Toutes', city: 'dkr' }; }
+  renderVals() {
+    const CITIES = [
+      ['dkr', 'Dakar', "Sénégal", 'Sénégal', 45.16, 48.02],
+      ['bko', 'Bamako', "Mali", 'Afrique', 47.78, 49.53],
+      ['abj', 'Abidjan', "Côte d'Ivoire", 'Afrique', 48.89, 54.88],
+      ['kgl', 'Kigali', "Rwanda", 'Afrique', 58.35, 60.26],
+      ['lyo', 'Lyon', "France", 'Europe', 51.34, 25.18],
+      ['brm', 'Brême', "Allemagne", 'Europe', 52.44, 19.79],
+      ['mtl', 'Montréal', "Canada", 'Amériques', 29.56, 25.37],
+      ['sea', 'Seattle', "États-Unis", 'Amériques', 16.03, 23.82],
+      ['rec', 'Recife', "Brésil", 'Amériques', 40.31, 64.74],
+      ['sel', 'Séoul', "Corée du Sud", 'Asie', 85.27, 31.20],
+      ['sgn', 'Hô Chi Minh-Ville', "Viêt Nam", 'Asie', 79.64, 50.88]
+    ];
+    const INFO = {
+      dkr: ['Université du Fleuve, Teranga Tech et 7 autres', 17, 'Formation'], bko: ['Institut Sahel Numérique', 6, 'Recherche'], abj: ['École Supérieure du Golfe', 4, 'Mobilité'],
+      kgl: ['Université des Grands Lacs', 4, 'Mobilité'], lyo: ['Université Lumière Atlantique', 6, 'Co-diplomation'], brm: ['Université Hanse du Nord', 5, 'Recherche'],
+      mtl: ['Campus Numérique Francophone', 4, 'Formation à distance'], sea: ['Collège Pacifique Ouest', 3, 'Mobilité'], rec: ['Universidade do Atlântico', 2, 'Recherche'],
+      sel: ['Université de Séoul-Est', 3, 'Intelligence artificielle'], sgn: ['Institut Delta Tech', 2, 'Formation']
+    };
+    const ACC = {
+      dkr: [['Stages et insertion des diplômés', 'Teranga Tech'], ['Formation des tuteurs', 'Université du Fleuve'], ['Plateforme numérique commune', 'Agence Numérique Ouest']],
+      bko: [['Accord-cadre de recherche', 'Institut Sahel Numérique'], ['Avenant n°2 – extension recherche', 'Institut Sahel Numérique']],
+      abj: [['Mobilité des enseignants', 'École Supérieure du Golfe']], kgl: [['Échange d\'enseignants', 'Université des Grands Lacs']],
+      lyo: [['Mobilité étudiante Master', 'Université Lumière Atlantique'], ['Co-diplomation Licence', 'Université Lumière Atlantique']], brm: [['Co-diplomation Licence informatique', 'Université Hanse du Nord']],
+      mtl: [['Formation des tuteurs en ligne', 'Campus Numérique Francophone']], sea: [['Mobilité courte durée', 'Collège Pacifique Ouest']], rec: [['Recherche en e-éducation', 'Universidade do Atlântico']],
+      sel: [['Laboratoire commun en IA', 'Université de Séoul-Est']], sgn: [['Formation des formateurs', 'Institut Delta Tech']]
+    };
+    const SOON = { dkr: 1, bko: 1, lyo: 1, mtl: 1, abj: 0, kgl: 0, brm: 0, sea: 0, rec: 0, sel: 0, sgn: 1 };
+    const RC = { 'Sénégal': '#00A346', 'Afrique': '#E08121', 'Europe': '#4fa3e0', 'Amériques': '#4fa3e0', 'Asie': '#4fa3e0' };
+    const accent = this.props.accent ?? '#086FB7';
+    const reg = this.state.reg, selId = this.state.city;
+    const sc = CITIES.find((c) => c[0] === selId) || CITIES[0];
+    const inReg = (r) => reg === 'Toutes' || r === reg || r === 'Sénégal';
+    const a = {};
+    CITIES.slice(1).forEach((c) => { const hot = c[0] === selId || (reg !== 'Toutes' && c[3] === reg); a[c[0]] = inReg(c[3]) ? (hot ? 1 : .55) : .1; a[c[0] + 'w'] = hot ? 9 : 5; });
+    const counts = { 'Sénégal': 17, 'Afrique': 14, 'Europe': 18, 'Amériques': 9, 'Asie': 5 };
+    return {
+      accent, a,
+      cities: CITIES.map((c) => ({ x: c[4] + '%', y: c[5] + '%', col: RC[c[3]], on: c[0] === selId ? 'true' : 'false', aria: c[1] + ', ' + c[2], op: inReg(c[3]) ? 1 : .3, dot: c[0] === 'dkr' || c[0] === selId ? '18px' : '14px', dotPos: c[0] === 'dkr' || c[0] === selId ? '8px' : '10px', pick: () => this.setState({ city: c[0] }) })),
+      lblX: sc[4] + '%', lblY: sc[5] + '%', selCity: sc[1], selCountry: sc[2], selRegion: sc[3], selCol: RC[sc[3]],
+      selN: INFO[sc[0]][1], selSoon: SOON[sc[0]], selAccords: ACC[sc[0]].map((x) => ({ t: x[0], p: x[1] })),
+      regs: ['Toutes', 'Afrique', 'Europe', 'Amériques', 'Asie'].map((label) => ({ label, on: reg === label ? 'true' : 'false', bg: reg === label ? '#214254' : '#fff', fg: reg === label ? '#fff' : '#214254', border: reg === label ? '#214254' : '#D5DEE5', pick: () => this.setState({ reg: label, city: label === 'Toutes' ? 'dkr' : (CITIES.find((c) => c[3] === label) || CITIES[0])[0] }) })),
+      regStats: Object.keys(counts).map((k) => ({ label: k === 'Sénégal' ? 'accords au Sénégal' : 'accords · ' + k, n: counts[k], col: RC[k] === '#4fa3e0' ? '#086FB7' : RC[k] }))
+    };
+  }
+}
+
+DCLite.mount(Component);
+</script>
+</body>
+</html>
